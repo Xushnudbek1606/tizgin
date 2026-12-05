@@ -1,0 +1,129 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Sleek slim scrollbars in both Light & Dark themes */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+.dark * {
+  scrollbar-color: rgba(71, 85, 105, 0.7) rgba(15, 23, 42, 0.4);
+}
+
+/* Offline-resilient subtle grid background for Leaflet map containers */
+.leaflet-container {
+  font-family: inherit;
+  background-color: #e2e8f0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .leaflet-container {
+  background-color: #0b1324;
+  background-image:
+    linear-gradient(to right, rgba(51, 65, 85, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.35) 1px, transparent 1px);
+}
+
+/* Dark-mode filter ONLY on street map tiles (never on satellite imagery!) */
+.dark .street-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Dark-mode Leaflet Zoom & Attribution Controls */
+.dark .leaflet-bar {
+  border-color: #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+.dark .leaflet-bar a {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-bottom-color: #334155 !important;
+}
+.dark .leaflet-bar a:hover {
+  background-color: #334155 !important;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #94a3b8 !important;
+  backdrop-filter: blur(4px);
+}
+.dark .leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Custom Leaflet Popup Styling for Light & Dark GovTech UI */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 16px 34px -6px rgba(15, 23, 42, 0.32) !important;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 280px !important;
+}
+
+.leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 9999px !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  line-height: 24px !important;
+  text-align: center !important;
+  padding: 0 !important;
+  z-index: 20 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.leaflet-popup-close-button:hover {
+  background: rgba(220, 38, 38, 0.9) !important;
+  color: #ffffff !important;
+}
+
+/* Emergency pulse animation on map pins */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.pin-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: inherit;
+  opacity: 0.6;
+  animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
+}
